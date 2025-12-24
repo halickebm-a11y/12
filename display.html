@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>略阳县民政局婚姻登记颁证台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .unified-calligraphy {
+        font-family: 'ZCOOL KuaiLe', cursive;
+        letter-spacing: 0.1em;
+        text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.2);
+      }
+      .text-bright-yellow { color: #FFE100; }
+    }
+  </style>
+</head>
+<body class="bg-red-700 w-full h-full min-h-screen flex flex-col items-center justify-center overflow-hidden p-0 m-0">
+  <div class="mb-6 text-center w-full px-4">
+    <h1 class="text-[3.5vw] font-bold text-bright-yellow unified-calligraphy leading-tight">略阳县民政局婚姻登记处</h1>
+  </div>
+  <div class="w-full h-full flex items-center justify-center px-4">
+    <div class="flex items-center justify-center gap-8 w-full">
+      <h2 id="groom" class="text-[9vw] font-bold text-bright-yellow unified-calligraphy leading-none">高朋君</h2>
+      <span class="text-[7vw] font-bold text-bright-yellow unified-calligraphy leading-none">&amp;</span> <!-- 用实体& -->
+      <h2 id="bride" class="text-[9vw] font-bold text-bright-yellow unified-calligraphy leading-none">金晓东</h2>
+    </div>
+  </div>
+  <div class="mt-6 text-center w-full px-4">
+    <p id="date" class="text-[4vw] font-bold text-bright-yellow unified-calligraphy leading-tight">2025年12月24日</p>
+  </div>
+  <script>
+    function getTodayDate() {
+      const now = new Date();
+      return `${now.getFullYear()}年${String(now.getMonth()+1).padStart(2, '0')}月${String(now.getDate()).padStart(2, '0')}日`;
+    }
+    function updateDisplay(data) {
+      const groomEl = document.getElementById('groom');
+      const brideEl = document.getElementById('bride');
+      [groomEl, brideEl].forEach(el => el.classList.add('scale-95', 'opacity-0'));
+      setTimeout(() => {
+        groomEl.textContent = data.groom || '高朋君';
+        brideEl.textContent = data.bride || '金晓东';
+        [groomEl, brideEl].forEach(el => el.classList.remove('scale-95', 'opacity-0'));
+      }, 300);
+    }
+    window.addEventListener('storage', (e) => {
+      console.log('存储更新:', e.key);
+      if (e.key === 'marriageData') updateDisplay(JSON.parse(e.newValue));
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('date').textContent = getTodayDate();
+      const savedData = localStorage.getItem('marriageData');
+      if (savedData) updateDisplay(JSON.parse(savedData));
+      setTimeout(() => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(err => alert('请按F11全屏'));
+      }, 500);
+    });
+  </script>
+</body>
+</html>
